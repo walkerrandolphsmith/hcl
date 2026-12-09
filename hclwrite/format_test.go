@@ -204,6 +204,101 @@ a
 `,
 		},
 		{
+			// a continuation line that starts with content keeps its indent
+			// even when it closes the bracket that opened it
+			`
+a = ((b == "c") ? "d" :
+lookup(e, f))
+`,
+			`
+a = ((b == "c") ? "d" :
+  lookup(e, f))
+`,
+		},
+		{
+			`
+a = [1,
+2]
+b = foo(c,
+d)
+`,
+			`
+a = [1,
+  2]
+b = foo(c,
+  d)
+`,
+		},
+		{
+			`
+a = foo(bar(
+1,
+2), baz(3,
+4))
+`,
+			`
+a = foo(bar(
+  1,
+  2), baz(3,
+  4))
+`,
+		},
+		{
+			// a line that starts with a closing bracket still moves left
+			`
+a = foo({
+b = 1
+}, c)
+`,
+			`
+a = foo({
+  b = 1
+}, c)
+`,
+		},
+		{
+			`
+d = concat([
+1,
+], e)
+`,
+			`
+d = concat([
+  1,
+], e)
+`,
+		},
+		{
+			`
+a = {
+b = 1
+/* c */ }
+`,
+			`
+a = {
+  b = 1
+/* c */ }
+`,
+		},
+		{
+			`
+foo {
+bar = <<EOT
+hello ${lookup(a,
+b)}
+EOT
+}
+`,
+			`
+foo {
+  bar = <<EOT
+hello ${lookup(a,
+  b)}
+EOT
+}
+`,
+		},
+		{
 			`
 b {
 a = 1
