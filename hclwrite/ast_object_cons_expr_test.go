@@ -173,8 +173,9 @@ func TestObjectConsExprSetItemRaw(t *testing.T) {
 					Bytes: []byte("\n"),
 				},
 				{
-					Type:  hclsyntax.TokenIdent,
-					Bytes: []byte("hat"),
+					Type:         hclsyntax.TokenIdent,
+					Bytes:        []byte("hat"),
+					SpacesBefore: 2,
 				},
 				{
 					Type:         hclsyntax.TokenEqual,
@@ -452,8 +453,9 @@ func TestObjectConsExprSetItemValue(t *testing.T) {
 					Bytes: []byte("\n"),
 				},
 				{
-					Type:  hclsyntax.TokenIdent,
-					Bytes: []byte("hat"),
+					Type:         hclsyntax.TokenIdent,
+					Bytes:        []byte("hat"),
+					SpacesBefore: 2,
 				},
 				{
 					Type:         hclsyntax.TokenEqual,
@@ -589,8 +591,9 @@ func TestObjectConsExprSetItemTraversal(t *testing.T) {
 					Bytes: []byte("\n"),
 				},
 				{
-					Type:  hclsyntax.TokenIdent,
-					Bytes: []byte("hat"),
+					Type:         hclsyntax.TokenIdent,
+					Bytes:        []byte("hat"),
+					SpacesBefore: 2,
 				},
 				{
 					Type:         hclsyntax.TokenEqual,

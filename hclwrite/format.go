@@ -76,6 +76,7 @@ func formatIndent(lines []formatLine) {
 			line.lead[0].SpacesBefore = 2 * len(indents)
 			indents = append(indents, netBrackets)
 		case netBrackets < 0:
+			depth := len(indents)
 			closed := -netBrackets
 			for closed > 0 && len(indents) > 0 {
 				switch {
@@ -93,7 +94,15 @@ func formatIndent(lines []formatLine) {
 					closed = 0
 				}
 			}
-			line.lead[0].SpacesBefore = 2 * len(indents)
+			for _, token := range line.lead {
+				if token.Type != hclsyntax.TokenComment {
+					if tokenBracketChange(token) < 0 {
+						depth = len(indents)
+					}
+					break
+				}
+			}
+			line.lead[0].SpacesBefore = 2 * depth
 		default:
 			line.lead[0].SpacesBefore = 2 * len(indents)
 		}
