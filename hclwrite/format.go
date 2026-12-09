@@ -76,18 +76,7 @@ func formatIndent(lines []formatLine) {
 			line.lead[0].SpacesBefore = 2 * len(indents)
 			indents = append(indents, netBrackets)
 		case netBrackets < 0:
-			// A line that starts with content continues the expression
-			// above it, so it keeps that indent. Only a line that starts
-			// with a closing bracket, after any comments, moves left.
-			startsWithCloser := false
-			for _, token := range line.lead {
-				if token.Type != hclsyntax.TokenComment {
-					startsWithCloser = tokenBracketChange(token) < 0
-					break
-				}
-			}
-			depthBefore := len(indents)
-
+			depth := len(indents)
 			closed := -netBrackets
 			for closed > 0 && len(indents) > 0 {
 				switch {
@@ -105,11 +94,15 @@ func formatIndent(lines []formatLine) {
 					closed = 0
 				}
 			}
-			if startsWithCloser {
-				line.lead[0].SpacesBefore = 2 * len(indents)
-			} else {
-				line.lead[0].SpacesBefore = 2 * depthBefore
+			for _, token := range line.lead {
+				if token.Type != hclsyntax.TokenComment {
+					if tokenBracketChange(token) < 0 {
+						depth = len(indents)
+					}
+					break
+				}
 			}
+			line.lead[0].SpacesBefore = 2 * depth
 		default:
 			line.lead[0].SpacesBefore = 2 * len(indents)
 		}
